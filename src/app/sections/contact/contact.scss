@@ -1,0 +1,51 @@
+.contact {
+  text-align: center;
+  padding-bottom: 120px;
+}
+
+h2 {
+  font-size: clamp(36px, 6vw, 56px);
+  color: var(--heading);
+  font-weight: 800;
+  margin: 12px 0 18px;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto 36px;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.big {
+  padding: 16px 30px;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  padding: 28px 24px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}

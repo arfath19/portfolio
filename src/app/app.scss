@@ -1,0 +1,64 @@
+﻿.blobs {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.28;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+.b1 {
+  width: 520px;
+  height: 520px;
+  background: var(--accent);
+  top: -160px;
+  left: -180px;
+}
+
+.b2 {
+  width: 480px;
+  height: 480px;
+  background: var(--accent-2);
+  top: 40%;
+  right: -200px;
+  animation-delay: -7s;
+}
+
+.b3 {
+  width: 520px;
+  height: 520px;
+  background: var(--violet);
+  bottom: -220px;
+  left: 20%;
+  opacity: 0.16;
+  animation-delay: -14s;
+}
+
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: linear-gradient(rgba(100, 255, 218, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 255, 218, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(80px, 60px) scale(1.15);
+  }
+}

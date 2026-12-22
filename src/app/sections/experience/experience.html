@@ -1,0 +1,28 @@
+<section id="experience" class="section">
+  <div class="container">
+    <h2 class="section-title" appReveal><span class="num">02.</span>Where I've Worked</h2>
+    <ol class="timeline">
+      @for (job of jobs; track job.company; let i = $index) {
+        <li class="glass hoverable item" appReveal [revealDelay]="i * 150">
+          <div class="head">
+            <h3>{{ job.role }} <span class="accent">&#64; {{ job.company }}</span></h3>
+            <span class="date mono">{{ job.start }} — {{ job.end }}</span>
+          </div>
+          @if (job.location) {
+            <p class="loc mono">{{ job.location }}</p>
+          }
+          <ul>
+            @for (point of job.highlights; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+          <div class="tags">
+            @for (tag of job.tags; track tag) {
+              <span class="tag">{{ tag }}</span>
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

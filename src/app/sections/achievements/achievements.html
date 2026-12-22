@@ -1,0 +1,37 @@
+<section id="achievements" class="section">
+  <div class="container">
+    <h2 class="section-title" appReveal><span class="num">04.</span>Achievements</h2>
+
+    <h3 class="sub mono" appReveal>// Honors &amp; Awards</h3>
+    <div class="grid">
+      @for (item of awards; track item.title; let i = $index) {
+        <div class="glass hoverable card" appReveal [revealDelay]="i * 120">
+          <div class="icon" aria-hidden="true">{{ item.icon }}</div>
+          <h4>{{ item.title }}</h4>
+          @if (item.description) {
+            <p>{{ item.description }}</p>
+          }
+        </div>
+      }
+    </div>
+
+    <h3 class="sub mono" appReveal>// Certifications</h3>
+    <div class="grid">
+      @for (item of certifications; track item.title; let i = $index) {
+        <div class="glass hoverable card" appReveal [revealDelay]="i * 120">
+          <div class="icon" aria-hidden="true">{{ item.icon }}</div>
+          <h4>{{ item.title }}</h4>
+        </div>
+      }
+    </div>
+
+    <h3 class="sub mono" appReveal>// Education</h3>
+    <div class="glass hoverable edu" appReveal>
+      <div class="edu-icon" aria-hidden="true">🎓</div>
+      <div>
+        <h4>{{ education.school }}</h4>
+        <p>{{ education.degree }} · {{ education.years }}</p>
+      </div>
+    </div>
+  </div>
+</section>
