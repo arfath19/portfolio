@@ -20,17 +20,38 @@
       <a class="btn btn-outline resume" [href]="profile.resume" target="_blank" rel="noopener">Resume</a>
     </nav>
 
-    <button
-      class="burger"
-      type="button"
-      [class.open]="menuOpen()"
-      [attr.aria-expanded]="menuOpen()"
-      aria-controls="primary-nav"
-      aria-label="Toggle navigation menu"
-      (click)="toggleMenu()"
-    >
-      <span></span><span></span><span></span>
-    </button>
+    <div class="actions">
+      <button
+        class="icon-btn theme-toggle"
+        type="button"
+        [attr.aria-label]="isDark() ? 'Switch to light theme' : 'Switch to dark theme'"
+        [attr.title]="isDark() ? 'Switch to light theme' : 'Switch to dark theme'"
+        (click)="themeService.toggle()"
+      >
+        @if (isDark()) {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        }
+      </button>
+
+      <button
+        class="burger"
+        type="button"
+        [class.open]="menuOpen()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+        (click)="toggleMenu()"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 @if (menuOpen()) {

@@ -76,14 +76,14 @@ h2 {
   padding: 4px;
   background: conic-gradient(var(--accent), var(--accent-2), var(--violet), var(--accent));
   animation: spin 8s linear infinite;
-  box-shadow: 0 0 60px rgba(100, 255, 218, 0.25);
+  box-shadow: 0 0 60px rgba(var(--accent-rgb), 0.25);
 }
 
 .avatar {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #1d3557, var(--bg));
+  background: radial-gradient(circle at 30% 30%, var(--avatar-from), var(--bg));
   display: grid;
   place-items: center;
   font-size: 120px;
@@ -96,12 +96,12 @@ h2 {
   position: absolute;
   padding: 10px 16px;
   border-radius: 12px;
-  background: rgba(17, 34, 64, 0.8);
+  background: rgba(var(--panel-rgb), 0.8);
   border: 1px solid var(--border);
   backdrop-filter: blur(10px);
   font-size: 14px;
   white-space: nowrap;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 30px var(--shadow);
   animation: float 5s ease-in-out infinite;
 
   &.c1 {

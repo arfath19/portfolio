@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { NAV_LINKS, PROFILE } from '../../data/profile';
+import { ThemeService } from '../../shared/theme.service';
 
 @Component({
   selector: 'app-navbar',
@@ -18,6 +19,8 @@ export class Navbar {
   protected readonly scrolled = signal(false);
   protected readonly activeId = signal('');
   protected readonly progress = signal(0);
+  protected readonly themeService = inject(ThemeService);
+  protected readonly isDark = computed(() => this.themeService.theme() === 'dark');
 
   protected onScroll(): void {
     const y = window.scrollY;

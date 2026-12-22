@@ -10,7 +10,7 @@
   position: absolute;
   border-radius: 50%;
   filter: blur(120px);
-  opacity: 0.28;
+  opacity: var(--blob-opacity);
   animation: drift 22s ease-in-out infinite alternate;
 }
 
@@ -37,7 +37,7 @@
   background: var(--violet);
   bottom: -220px;
   left: 20%;
-  opacity: 0.16;
+  opacity: calc(var(--blob-opacity) * 0.57);
   animation-delay: -14s;
 }
 
@@ -46,8 +46,8 @@
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: linear-gradient(rgba(100, 255, 218, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(100, 255, 218, 0.03) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(var(--accent-rgb), 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb), 0.03) 1px, transparent 1px);
   background-size: 60px 60px;
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }

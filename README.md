@@ -13,6 +13,20 @@ Set `github` to your GitHub URL to show the GitHub icon. Replace `public/resume.
 The hero cycles through `typedRoles` in `profile.ts`. It shows the first role without typing
 for visitors who prefer reduced motion, and the heading has a stable label for screen readers.
 
+## Themes
+
+The site has two themes: **Navy + Teal** (dark) and **Paper + Ink Blue** (light), switched with the
+sun/moon button in the navbar. A visitor's choice is saved in the browser; until they choose, the site
+follows their system light/dark setting.
+
+- Colours for both themes are CSS variables at the top of [`src/styles.scss`](src/styles.scss)
+  (`:root` for dark, `:root[data-theme='light']` for light). Use these variables in component styles
+  instead of hard-coded colours, e.g. `rgba(var(--accent-rgb), 0.1)`.
+- The switching logic is in [`src/app/shared/theme.service.ts`](src/app/shared/theme.service.ts).
+- A small inline script in [`src/index.html`](src/index.html) applies the theme before the page paints,
+  so light-mode visitors never see a flash of the dark theme. It also sets the browser `theme-color`; if
+  you change the background colours, update them there and in `THEME_COLORS` in `theme.service.ts`.
+
 ## Run locally
 
 ```bash
